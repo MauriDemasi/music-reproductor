@@ -1,0 +1,191 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+:root {
+    --negro: #000;
+    --blanco: #fff;
+    --masOscuro: #36aade;
+    --intermedio: #72d5ef;
+    --masClaro: #adffff;
+    --grisTransparente: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: url('img/fondo.webp') no-repeat center center fixed;
+    background-size: cover;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--blanco);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(82, 81, 81, 0.5);
+    z-index: -1;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+.reproductor-musica {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: 30vw;
+    height: 70vh;
+    padding: 4.5rem 1rem;
+    border-radius: 1.2rem;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 1.2rem;   
+}
+
+.imagen-cancion {
+    margin-top: 1.5rem;
+    width: 37.5%;
+    height: 45%;
+    max-height: 45%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.girar {
+
+  animation: girar 4s linear infinite;
+
+}
+
+/* Definición de los frames */
+@keyframes girar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.info-music {
+    height: 23%;
+    width: 95%;
+    margin-top: 1rem;
+}
+
+.reproductor-container {
+    height: 33%;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.reproductor-musica h1 {
+    font-size: 1.3rem;
+    width: 95%;
+    color: var(--masOscuro);
+    font-weight: 600;;
+    text-align: center;
+
+}
+
+.reproductor-musica p {
+    font-size: 1rem;
+    opacity: 0.8;
+    color: var(--masClaro);
+    line-height: 1.5rem;
+    text-align: center;
+    letter-spacing: 0.2rem;
+}
+
+#barra-progreso {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 90%;
+    height: 0.6rem;
+    background-color: var(--grisTransparente);
+    border-radius: 0.5rem;
+    margin: 32px 0 24px;
+    cursor: pointer;
+}
+
+#barra-progreso::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--masOscuro);
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    outline: 4px solid var(--negro);
+    outline-offset: -5px;
+    cursor: pointer;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.controles button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--masOscuro);
+    font-size: 3.0rem;
+    width: 5rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1/1;
+    transition: all 0.3s ease-in-out;
+    text-shadow: var(--negro) 3px 3px 2px;
+}
+
+.controles button:hover {
+    transform: scale(1.2);
+    transition: cubic-bezier(0.165, 0.84, 0.44, 1);
+    color: var(--masClaro);
+    text-shadow: var(--negro) 3px 3px 2px;
+}
+
+#boton-reproducir {
+   transform: scale(1.3);
+   
+}
+
+#boton-reproducir:hover {
+    transform: scale(1.5);
+    transition: cubic-bezier(0.165, 0.84, 0.44, 1);
+    color: var(--masClaro);
+    text-shadow: var(--negro) 3px 3px 2px;
+}
+

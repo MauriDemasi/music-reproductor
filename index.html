@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor de Musica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="./img/music-note-beamed.svg">
+</head>
+
+<body>
+    <section class="reproductor-musica">
+        <img src="img/klipartz.com.png" alt="" class="imagen-cancion">
+        <div class="info-music">
+            <h1>Título:</h1>
+            <p>Nombre del Artista:</p>
+        </div>
+        <div class="reproductor-container">
+            <audio id="cancion">
+                <source src="" type="audio/mpeg">
+            </audio>
+            <input type="range" id="barra-progreso" min="0" max="100" step="0.08" value="0" />
+            <div class="controles">
+                <button class="anterior">
+                    <i class="bi bi-rewind-circle"></i>
+                </button>
+                <button class="reproducir-pausar" id="boton-reproducir">
+                    <i class="bi bi-play-circle" id="icono-control"></i>
+                </button>
+                <button class="siguiente">
+                    <i class="bi bi-fast-forward-circle"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
